@@ -1,0 +1,237 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="@color/bg_dark">
+
+    <!-- Camera preview + overlay (fixed 640x480 aspect, weight-based) -->
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1.6">
+
+        <androidx.camera.view.PreviewView
+            android:id="@+id/previewView"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent" />
+
+        <com.sensorlab.m02.FaceMeshOverlayView
+            android:id="@+id/overlayView"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent" />
+
+        <!-- Status overlay -->
+        <TextView
+            android:id="@+id/tvStatus"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="top|center_horizontal"
+            android:layout_marginTop="8dp"
+            android:text=""
+            android:textColor="#FFFF88"
+            android:textSize="14sp"
+            android:background="#88000000"
+            android:paddingHorizontal="8dp"
+            android:paddingVertical="4dp" />
+    </FrameLayout>
+
+    <!-- Sparkline chart -->
+    <com.sensorlab.m02.SparklineView
+        android:id="@+id/sparklineView"
+        android:layout_width="match_parent"
+        android:layout_height="60dp" />
+
+    <!-- Head pose: pitch / yaw / roll -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:paddingHorizontal="8dp"
+        android:paddingTop="4dp">
+
+        <TextView
+            android:id="@+id/tvPitch"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="Pitch: —"
+            android:textColor="@color/text_value"
+            android:textSize="13sp" />
+
+        <TextView
+            android:id="@+id/tvYaw"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="Yaw: —"
+            android:textColor="@color/text_value"
+            android:textSize="13sp" />
+
+        <TextView
+            android:id="@+id/tvRoll"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="Roll: —"
+            android:textColor="@color/text_value"
+            android:textSize="13sp" />
+    </LinearLayout>
+
+    <!-- Translation + distance -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:paddingHorizontal="8dp"
+        android:paddingTop="2dp">
+
+        <TextView
+            android:id="@+id/tvTranslation"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="2"
+            android:text="tx:—  ty:—  tz:—"
+            android:textColor="@color/text_dim"
+            android:textSize="12sp" />
+
+        <TextView
+            android:id="@+id/tvDistance"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="|t|: —"
+            android:textColor="@color/text_value"
+            android:textSize="13sp"
+            android:gravity="end" />
+    </LinearLayout>
+
+    <!-- Confidence + FPS + Landmarks -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:paddingHorizontal="8dp"
+        android:paddingTop="2dp">
+
+        <TextView
+            android:id="@+id/tvConfidence"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="Conf: —"
+            android:textColor="@color/text_dim"
+            android:textSize="12sp" />
+
+        <TextView
+            android:id="@+id/tvLandmarks"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="Landmarks: —"
+            android:textColor="@color/text_dim"
+            android:textSize="12sp"
+            android:gravity="center" />
+
+        <TextView
+            android:id="@+id/tvFps"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="FPS: —"
+            android:textColor="@color/text_value"
+            android:textSize="12sp"
+            android:gravity="end" />
+    </LinearLayout>
+
+    <!-- Toggle row: Mesh / Axes / Bbox / PnP / Mirror -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:paddingHorizontal="4dp"
+        android:paddingTop="6dp">
+
+        <ToggleButton
+            android:id="@+id/toggleMesh"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:layout_marginEnd="2dp"
+            android:textOn="Mesh ✓"
+            android:textOff="Mesh"
+            android:checked="true"
+            android:textSize="10sp" />
+
+        <ToggleButton
+            android:id="@+id/toggleAxes"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:layout_marginEnd="2dp"
+            android:textOn="Axes ✓"
+            android:textOff="Axes"
+            android:checked="true"
+            android:textSize="10sp" />
+
+        <ToggleButton
+            android:id="@+id/toggleBbox"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:layout_marginEnd="2dp"
+            android:textOn="Bbox ✓"
+            android:textOff="Bbox"
+            android:checked="true"
+            android:textSize="10sp" />
+
+        <ToggleButton
+            android:id="@+id/togglePnp"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:layout_marginEnd="2dp"
+            android:textOn="PnP ✓"
+            android:textOff="PnP"
+            android:checked="false"
+            android:textSize="10sp" />
+
+        <ToggleButton
+            android:id="@+id/toggleMirror"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:textOn="Mir ✓"
+            android:textOff="Mirror"
+            android:checked="false"
+            android:textSize="10sp" />
+    </LinearLayout>
+
+    <!-- Action buttons -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:paddingHorizontal="8dp"
+        android:paddingTop="4dp"
+        android:paddingBottom="8dp">
+
+        <Button
+            android:id="@+id/btnRecord"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:layout_marginEnd="8dp"
+            android:text="▶ Record"
+            android:textSize="13sp" />
+
+        <Button
+            android:id="@+id/btnFreeze"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="Freeze"
+            android:textSize="13sp" />
+    </LinearLayout>
+
+</LinearLayout>
